@@ -1,0 +1,156 @@
+:root {
+    --bg: #fafafa;
+    --muted: #9aa0a6;
+    --accent: #9b93b8;
+    --text: #3b3b3b;
+}
+
+
+
+.section6 {
+    max-width: 1350px;
+    margin: auto;
+    background: var(--bg);
+    padding: 60px 40px;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+}
+
+
+.section6__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    gap: 40px;
+    align-items: start;
+}
+
+
+
+.section6__title {
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 1.02;
+    color: var(--accent);
+    margin: 0 0 24px 0;
+    letter-spacing: 1px;
+}
+
+
+.author__name {
+    font-size: 14px;
+    color: var(--accent);
+    margin: 8px 0 10px 0;
+    font-weight: 600;
+}
+
+
+.author__desc {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 520px;
+    margin: 0 0 20px 0;
+}
+
+
+.author__quote {
+    background: #fff;
+    border-left: 4px solid var(--accent);
+    padding: 20px;
+    margin: 10px 0 24px 0;
+    color: var(--text);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+.thumbs {
+    display: flex;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    box-shadow: 0 6px 0 rgba(155, 147, 184, 0.08);
+    border: 6px solid #fff;
+}
+
+
+
+.section6__right {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.photo-frame {
+    width: 520px;
+    height: 520px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.03),
+            rgba(0, 0, 0, 0.01));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 30px rgba(60, 60, 60, 0.06);
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block
+}
+
+
+
+.section6::before {
+    content: "";
+    position: absolute;
+    left: 12%;
+    top: 40px;
+    width: 420px;
+    height: 420px;
+    background-image: url('../../assets/Mask\ Group.png');
+    background-size: cover;
+    background-position: center;
+    transform: translateX(250px);
+    pointer-events: none
+}
+
+
+@media(max-width:1100px) {
+    .section6__inner {
+        grid-template-columns: 1fr 420px;
+    }
+
+    .photo-frame {
+        width: 420px;
+        height: 420px
+    }
+}
+
+
+@media(max-width:880px) {
+    .section6__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .section6__right {
+        order: -1;
+        margin-bottom: 20px
+    }
+
+    .photo-frame {
+        width: 100%;
+        height: 420px
+    }
+
+    .section6::before {
+        display: none
+    }
+}

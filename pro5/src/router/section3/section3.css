@@ -1,0 +1,564 @@
+.promo-section {
+  max-width: 1350px;
+  margin: auto;
+  width: 100%;
+  padding: 50px 120px;
+  background: #f9fafc;
+  font-family: "Segoe UI", sans-serif;
+  animation: fadeIn 0.8s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Основные анимации */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.promo-title {
+  font-size: 42px;
+  color: #6a6e8a;
+  margin-bottom: 10px;
+  animation: slideDown 0.7s ease;
+  transition: all 0.3s ease;
+}
+
+.promo-title:hover {
+  transform: scale(1.02);
+  color: #5a5e7a;
+}
+
+.promo-subtitle {
+  width: 300px;
+  color: #707584;
+  margin-bottom: 20px;
+  animation: slideInLeft 0.8s ease;
+  transition: all 0.3s ease;
+}
+
+.promo-subtitle:hover {
+  transform: translateX(10px);
+  color: #5a5e7a;
+}
+
+.slider-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  animation: slideInRight 0.8s ease;
+}
+
+.slider-btn {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #cfd2dd;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  color: #6d7290;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite;
+}
+
+.slider-btn:hover {
+  background: #6a6e8a;
+  color: #fff;
+  transform: scale(1.1);
+  animation-play-state: paused;
+}
+
+.slider-btn:active {
+  transform: scale(0.95);
+}
+
+.top-card {
+  width: 80%;
+  background: #ffffff;
+  display: flex;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  margin-bottom: 70px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  animation: slideInLeft 0.9s ease;
+}
+
+.top-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(106, 110, 138, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.top-card:hover::before {
+  left: 100%;
+}
+
+.top-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.left-bar {
+  width: 20px;
+  background: #6f6f9f;
+  transition: all 0.3s ease;
+}
+
+.top-card:hover .left-bar {
+  background: #5a5e7a;
+  width: 25px;
+}
+
+.top-card-content {
+  padding: 40px;
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.top-card-number {
+  background: #ececf6;
+  color: #6d6c89;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  animation: float 3s ease-in-out infinite;
+}
+
+.top-card:hover .top-card-number {
+  background: #6a6e8a;
+  color: white;
+  transform: scale(1.2);
+  animation-play-state: paused;
+}
+
+.top-card-img {
+  width: 160px;
+  transition: all 0.4s ease;
+  animation: float 4s ease-in-out infinite;
+}
+
+.top-card:hover .top-card-img {
+  transform: scale(1.1) rotate(3deg);
+  animation-play-state: paused;
+}
+
+.discount-grid {
+  display: flex;
+  gap: 30px;
+  animation: fadeIn 1s ease;
+}
+
+.discount-card {
+  width: 30%;
+  background: #ffffff;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.discount-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: #6a6e8a;
+  transition: width 0.4s ease;
+}
+
+.discount-card:hover::after {
+  width: 100%;
+}
+
+.discount-card:nth-child(1) { animation-delay: 0.1s; }
+.discount-card:nth-child(2) { animation-delay: 0.2s; }
+.discount-card:nth-child(3) { animation-delay: 0.3s; }
+
+.discount-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.discount-header {
+  background: #e3e5f0;
+  color: #5b5d7a;
+  padding: 10px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.discount-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+}
+
+.discount-card:hover .discount-header::before {
+  left: 100%;
+}
+
+.discount-card:hover .discount-header {
+  background: #6a6e8a;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.discount-img {
+  width: 130px;
+  margin: 10px 0 20px 0;
+  transition: all 0.4s ease;
+  animation: float 5s ease-in-out infinite;
+}
+
+.discount-card:hover .discount-img {
+  transform: scale(1.12) rotate(-2deg);
+  animation-play-state: paused;
+}
+
+.discount-desc {
+  color: #6f7289;
+  font-size: 15px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+  line-height: 1.5;
+}
+
+.discount-card:hover .discount-desc {
+  color: #5a5e7a;
+  transform: translateY(-3px);
+}
+
+.price-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.discount-card:hover .price-row {
+  transform: scale(1.05);
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #a0a1b2;
+  transition: all 0.3s ease;
+}
+
+.new-price {
+  padding-left: 50px;
+  font-weight: bold;
+  color: #4a4d6f;
+  transition: all 0.3s ease;
+}
+
+.discount-card:hover .new-price {
+  color: #6a6e8a;
+}
+
+.vec {
+  margin-left: 100px;
+  transition: all 0.3s ease;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+.discount-card:hover .vec {
+  transform: scale(1.2);
+  animation-play-state: paused;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+  .promo-section {
+    padding: 50px 80px;
+  }
+  
+  .top-card {
+    width: 90%;
+  }
+  
+  .discount-grid {
+    gap: 25px;
+  }
+  
+  .discount-card {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 992px) {
+  .promo-section {
+    padding: 40px 60px;
+  }
+  
+  .promo-title {
+    font-size: 36px;
+  }
+  
+  .promo-subtitle {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .top-card {
+    width: 95%;
+    margin-bottom: 50px;
+  }
+  
+  .top-card-content {
+    padding: 30px;
+  }
+  
+  .discount-grid {
+    gap: 20px;
+  }
+  
+  .discount-card {
+    padding: 20px;
+  }
+  
+  .discount-img {
+    width: 110px;
+  }
+  
+  .new-price {
+    padding-left: 30px;
+  }
+  
+  .vec {
+    margin-left: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .promo-section {
+    padding: 30px 40px;
+  }
+  
+  .promo-title {
+    font-size: 32px;
+    text-align: center;
+  }
+  
+  .promo-subtitle {
+    text-align: center;
+    margin: 0 auto 20px;
+  }
+  
+  .slider-buttons {
+    justify-content: center;
+  }
+  
+  .top-card {
+    width: 100%;
+    flex-direction: column;
+  }
+  
+  .left-bar {
+    width: 100%;
+    height: 15px;
+  }
+  
+  .top-card-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 25px;
+  }
+  
+  .discount-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .discount-card {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .price-row {
+    justify-content: center;
+  }
+  
+  .new-price {
+    padding-left: 20px;
+  }
+  
+  .vec {
+    margin-left: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .promo-section {
+    padding: 20px 25px;
+  }
+  
+  .promo-title {
+    font-size: 28px;
+  }
+  
+  .promo-subtitle {
+    font-size: 14px;
+  }
+  
+  .top-card-content {
+    padding: 20px;
+  }
+  
+  .top-card-img {
+    width: 120px;
+  }
+  
+  .discount-card {
+    padding: 15px;
+  }
+  
+  .discount-img {
+    width: 90px;
+  }
+  
+  .discount-desc {
+    font-size: 14px;
+  }
+  
+  .price-row {
+    font-size: 16px;
+  }
+  
+  .new-price {
+    padding-left: 15px;
+  }
+  
+  .vec {
+    margin-left: 20px;
+    width: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-section {
+    padding: 15px 20px;
+  }
+  
+  .promo-title {
+    font-size: 24px;
+  }
+  
+  .slider-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+  
+  .top-card-content {
+    padding: 15px;
+  }
+  
+  .discount-header {
+    font-size: 14px;
+    padding: 8px;
+  }
+  
+  .price-row {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  
+  .new-price {
+    padding-left: 0;
+  }
+  
+  .vec {
+    margin-left: 10px;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-section,
+  .promo-title,
+  .promo-subtitle,
+  .slider-btn,
+  .top-card,
+  .discount-card,
+  .discount-img,
+  .vec {
+    animation: none !important;
+    transition: none !important;
+  }
+}
